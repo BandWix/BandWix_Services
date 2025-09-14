@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BandWix Agency Partnership Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 40px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            page-break-after: always;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .slide h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .industry-icon {
+            font-size: 2.5rem;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 12px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .impact-section {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .impact-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+
+        .impact-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .impact-point {
+            background: rgba(255, 255, 255, 0.4);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: #334155;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .solution-card {
+            background: rgba(255, 255, 255, 0.35);
+            padding: 20px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #64748b, #94a3b8);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        .solution-card:hover::before {
+            opacity: 1;
+        }
+
+        .solution-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .solution-description {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.3;
+        }
+
+        .title-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        .title-slide h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .company-tagline {
+            font-size: 1.4rem;
+            color: #64748b;
+            margin-bottom: 40px;
+            max-width: 700px;
+            line-height: 1.5;
+        }
+
+        .partnership-cta {
+            background: rgba(255, 255, 255, 0.4);
+            padding: 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-top: 30px;
+        }
+
+        .cta-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            gap: 8px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.4);
+            color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        @media print {
+            body { background: white; }
+            .slide { 
+                background: white; 
+                box-shadow: none; 
+                border: 1px solid #e5e7eb;
+            }
+            .navigation { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 25px 20px; }
+            .slide h1 { font-size: 2.5rem; }
+            .slide h2 { font-size: 2rem; }
+            .solutions-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Title Slide -->
+        <div class="slide title-slide">
+            <h1>BandWix Partnership</h1>
+            <p class="company-tagline">
+                Empowering Marketing Agencies with Comprehensive Software Solutions<br>
+                Fast • Flexible • Built for Growth
+            </p>
+            <div class="partnership-cta">
+                <h3 class="cta-title">Partner with Industry Leaders</h3>
+                <p class="cta-text">
+                    Join BandWix as our marketing agency partner and unlock opportunities across 15+ industries. 
+                    We provide modular automation solutions that help SMEs streamline operations, reduce costs, 
+                    and scale faster. Together, we deliver measurable ROI and lasting business impact.
+                </p>
+            </div>
+        </div>
+
+        <!-- Banking & Finance -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">🏦</span> Banking & Finance</h2>
+                <p class="subtitle">Comprehensive Financial Technology Solutions</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Cost Reduction:</strong> Automate manual processes, reducing operational costs by up to 40%
+                    </div>
+                    <div class="impact-point">
+                        <strong>Compliance:</strong> Built-in regulatory compliance features ensure adherence to financial regulations
+                    </div>
+                    <div class="impact-point">
+                        <strong>Customer Experience:</strong> Streamlined digital services improve client satisfaction and retention
+                    </div>
+                    <div class="impact-point">
+                        <strong>Risk Management:</strong> Advanced analytics and reporting tools for better decision-making
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Financial Management Suite</div>
+                    <div class="solution-description">Accounting, bookkeeping, tax filing automation, and budgeting tools</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">HR & Payroll System</div>
+                    <div class="solution-description">Complete payroll management and salary automation platform</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Customer Relationship Management</div>
+                    <div class="solution-description">CRM with customer support, ticketing portal, and communication tools</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Digital Payment Integration</div>
+                    <div class="solution-description">Payment gateway integration with secure transaction processing</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Document Management System</div>
+                    <div class="solution-description">Secure document storage, version control, and digital archiving</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Healthcare & Pharma -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">🏥</span> Healthcare & Pharma</h2>
+                <p class="subtitle">Digital Health & Medical Practice Management</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Patient Care:</strong> Streamlined workflows improve patient experience and treatment outcomes
+                    </div>
+                    <div class="impact-point">
+                        <strong>Efficiency:</strong> Reduce administrative tasks by 50%, allowing focus on patient care
+                    </div>
+                    <div class="impact-point">
+                        <strong>Compliance:</strong> HIPAA-compliant systems ensure patient data security and regulatory adherence
+                    </div>
+                    <div class="impact-point">
+                        <strong>Cost Management:</strong> Optimize inventory, reduce waste, and improve financial performance
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Patient Management System</div>
+                    <div class="solution-description">Medical records, appointment scheduling, and patient information portal</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Pharmacy & Inventory Management</div>
+                    <div class="solution-description">Inventory tracking, expiry monitoring, and supplier management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Healthcare Staff Management</div>
+                    <div class="solution-description">HR, payroll automation, and staff scheduling system</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Medical Billing Platform</div>
+                    <div class="solution-description">Automated billing, insurance processing, and financial management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Telemedicine & Laboratory System</div>
+                    <div class="solution-description">Online consultation platform and laboratory information management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Electronic Prescription Tool</div>
+                    <div class="solution-description">Digital prescription management with patient feedback integration</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Telecommunication -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">📡</span> Telecommunication</h2>
+                <p class="subtitle">Network & Communication Infrastructure Solutions</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Network Optimization:</strong> Real-time monitoring and automated alerts reduce downtime by 60%
+                    </div>
+                    <div class="impact-point">
+                        <strong>Customer Satisfaction:</strong> Streamlined support processes improve response times and resolution rates
+                    </div>
+                    <div class="impact-point">
+                        <strong>Revenue Growth:</strong> Automated billing and subscription management increase accuracy and reduce churn
+                    </div>
+                    <div class="impact-point">
+                        <strong>Operational Efficiency:</strong> Integrated systems reduce manual processes and improve productivity
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Billing & Subscription Management</div>
+                    <div class="solution-description">Automated billing, subscription tracking, and payment gateway integration</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Customer Support Platform</div>
+                    <div class="solution-description">CRM, ticketing system, complaint resolution, and feedback portal</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Network Monitoring System</div>
+                    <div class="solution-description">Real-time network monitoring, alert system, and performance analytics</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Sales & Lead Management</div>
+                    <div class="solution-description">Lead tracking, sales management, and customer loyalty programs</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Mobile Services Platform</div>
+                    <div class="solution-description">Mobile top-up, recharge platform, and data usage analytics</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Operations Management Suite</div>
+                    <div class="solution-description">Employee scheduling, payroll automation, and call center systems</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">🎓</span> Education</h2>
+                <p class="subtitle">Educational Technology & Institution Management</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Student Success:</strong> Integrated learning platforms improve academic outcomes and engagement
+                    </div>
+                    <div class="impact-point">
+                        <strong>Administrative Efficiency:</strong> Automated processes reduce administrative workload by 45%
+                    </div>
+                    <div class="impact-point">
+                        <strong>Communication:</strong> Enhanced parent-teacher communication improves student support
+                    </div>
+                    <div class="impact-point">
+                        <strong>Resource Management:</strong> Optimized scheduling and resource allocation maximize facility usage
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Student Information System</div>
+                    <div class="solution-description">Institute management, admission portal, and student registration</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Academic Management Platform</div>
+                    <div class="solution-description">Attendance tracking, exam automation, grading, and timetable management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Faculty & Staff Management</div>
+                    <div class="solution-description">HR, payroll management, and faculty scheduling system</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">E-Learning Platform</div>
+                    <div class="solution-description">Online course delivery, digital resources, and e-bookstore</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Communication & Finance System</div>
+                    <div class="solution-description">Parent-teacher app, fee collection, and student finance management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Campus Management Suite</div>
+                    <div class="solution-description">Asset management, library system, hostel management, and alumni portal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Energy & Utilities -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">⚡</span> Energy & Utilities</h2>
+                <p class="subtitle">Utility Management & Energy Solutions</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Operational Efficiency:</strong> Automated workforce management and resource allocation
+                    </div>
+                    <div class="impact-point">
+                        <strong>Customer Service:</strong> Enhanced customer support and complaint resolution systems
+                    </div>
+                    <div class="impact-point">
+                        <strong>Compliance:</strong> Regulatory reporting tools ensure industry compliance and documentation
+                    </div>
+                    <div class="impact-point">
+                        <strong>Financial Control:</strong> Budget allocation and payment systems for better financial management
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Customer Service Platform</div>
+                    <div class="solution-description">Customer support, complaint portal, and community engagement system</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Workforce Management System</div>
+                    <div class="solution-description">Employee scheduling, payroll automation, and training platform</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Financial Management Suite</div>
+                    <div class="solution-description">Budget allocation, mobile payment app, and finance tracking</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Compliance & Documentation</div>
+                    <div class="solution-description">Regulatory reporting, document management, and permit tracking</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Supplier Management Platform</div>
+                    <div class="solution-description">Contract management, vendor collaboration, and procurement system</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Retail -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">🛍</span> Retail</h2>
+                <p class="subtitle">Comprehensive Retail Management Solutions</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Sales Growth:</strong> Integrated omnichannel solutions increase revenue by up to 30%
+                    </div>
+                    <div class="impact-point">
+                        <strong>Inventory Optimization:</strong> Smart inventory management reduces stockouts and overstock by 40%
+                    </div>
+                    <div class="impact-point">
+                        <strong>Customer Experience:</strong> Loyalty programs and personalized service improve customer retention
+                    </div>
+                    <div class="impact-point">
+                        <strong>Operational Efficiency:</strong> Automated processes reduce manual work and improve accuracy
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Point of Sale System</div>
+                    <div class="solution-description">Complete POS solution with payment processing and sales analytics</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Inventory Management Platform</div>
+                    <div class="solution-description">Stock tracking, replenishment automation, and barcode management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">E-Commerce Integration</div>
+                    <div class="solution-description">Online store integration, mobile shopping app, and digital payment systems</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Customer Management System</div>
+                    <div class="solution-description">CRM, loyalty programs, customer feedback, and retention tools</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Multi-Store Management</div>
+                    <div class="solution-description">Chain management, order fulfillment, delivery tracking, and warehouse logistics</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Staff & Operations Suite</div>
+                    <div class="solution-description">HR, payroll, employee scheduling, and vendor management</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manufacturing -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">🏭</span> Manufacturing</h2>
+                <p class="subtitle">Industrial Production & Operations Management</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Production Efficiency:</strong> Streamlined workflows and real-time monitoring improve output by 35%
+                    </div>
+                    <div class="impact-point">
+                        <strong>Quality Control:</strong> Automated quality assurance systems reduce defects and waste
+                    </div>
+                    <div class="impact-point">
+                        <strong>Cost Management:</strong> Optimized inventory and resource management reduce operational costs
+                    </div>
+                    <div class="impact-point">
+                        <strong>Supply Chain:</strong> Integrated vendor tracking and logistics management improve delivery times
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Production Management System</div>
+                    <div class="solution-description">Workflow management, real-time monitoring, and production dashboard</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Supply Chain Platform</div>
+                    <div class="solution-description">Vendor tracking, supply chain management, and logistics coordination</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Inventory & Materials Management</div>
+                    <div class="solution-description">Raw material tracking, warehouse management, and inventory optimization</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Quality Control System</div>
+                    <div class="solution-description">Quality assurance, product lifecycle management, and compliance tracking</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Workforce Management Suite</div>
+                    <div class="solution-description">HR, payroll, shift scheduling, and employee training portal</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Operations & Maintenance</div>
+                    <div class="solution-description">Equipment maintenance, project tracking, and after-sales service system</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Law Firms -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">⚖️</span> Law Firms</h2>
+                <p class="subtitle">Legal Practice Management Solutions</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Case Efficiency:</strong> Streamlined case management improves client service and outcomes
+                    </div>
+                    <div class="impact-point">
+                        <strong>Document Security:</strong> Secure document management and encryption protect sensitive information
+                    </div>
+                    <div class="impact-point">
+                        <strong>Financial Control:</strong> Automated billing and expense tracking improve profitability
+                    </div>
+                    <div class="impact-point">
+                        <strong>Collaboration:</strong> Team collaboration tools enhance knowledge sharing and productivity
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Case Management System</div>
+                    <div class="solution-description">Complete case tracking, court scheduling, and calendar management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Client Relationship Platform</div>
+                    <div class="solution-description">CRM, client onboarding, secure communication portal, and client tracking</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Document Management Suite</div>
+                    <div class="solution-description">Document storage, version control, encryption, and digital archiving</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Financial Management System</div>
+                    <div class="solution-description">Client billing, invoicing, expense tracking, and financial reporting</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Collaboration & Knowledge Platform</div>
+                    <div class="solution-description">Team collaboration, knowledge sharing, and contract management tools</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agriculture -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">🌾</span> Agriculture</h2>
+                <p class="subtitle">Farm Management & Agricultural Solutions</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Crop Management:</strong> Optimized resource management increases yield and reduces waste
+                    </div>
+                    <div class="impact-point">
+                        <strong>Livestock Care:</strong> Health tracking and nutrition planning improve animal welfare
+                    </div>
+                    <div class="impact-point">
+                        <strong>Financial Control:</strong> Budget management and sales tracking improve farm profitability
+                    </div>
+                    <div class="impact-point">
+                        <strong>Supply Chain:</strong> Distribution management connects farms directly to markets
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Farm Resource Management</div>
+                    <div class="solution-description">Crop management, equipment tracking, and field monitoring system</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Livestock Management Platform</div>
+                    <div class="solution-description">Animal tracking, health records, feed planning, and nutrition management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Workforce & Payroll System</div>
+                    <div class="solution-description">Staff management, payroll automation, and mobile field updates</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Financial Management Suite</div>
+                    <div class="solution-description">Farm budgeting, financial dashboard, and expense tracking</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Supply Chain & Sales Platform</div>
+                    <div class="solution-description">Distribution management, farm-to-market sales, and vendor procurement</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Inventory & Logistics System</div>
+                    <div class="solution-description">Storage management, transport coordination, and equipment rental tracking</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Restaurant & Food Service -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">🍴</span> Restaurant & Food Service</h2>
+                <p class="subtitle">Comprehensive Food Service Management</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Order Efficiency:</strong> Streamlined order management reduces wait times and improves customer satisfaction
+                    </div>
+                    <div class="impact-point">
+                        <strong>Inventory Control:</strong> Smart inventory tracking reduces waste and ensures fresh ingredients
+                    </div>
+                    <div class="impact-point">
+                        <strong>Revenue Growth:</strong> Integrated online ordering and delivery systems increase sales channels
+                    </div>
+                    <div class="impact-point">
+                        <strong>Staff Management:</strong> Automated scheduling and payroll systems improve operational efficiency
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Restaurant POS System</div>
+                    <div class="solution-description">Complete point-of-sale with order management and kitchen display system</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Table & Reservation Management</div>
+                    <div class="solution-description">Table booking software and reservation management system</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Inventory & Menu Management</div>
+                    <div class="solution-description">Stock replenishment, menu management, and digital menu boards</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Online Ordering Platform</div>
+                    <div class="solution-description">Mobile app for food ordering, delivery integration, and catering management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Staff & Operations Suite</div>
+                    <div class="solution-description">Employee scheduling, payroll system, and vendor management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Customer & Analytics Platform</div>
+                    <div class="solution-description">Loyalty programs, customer feedback, sales analytics, and franchise management</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Travel & Hotel Booking -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">🧳</span> Travel & Hotel Booking</h2>
+                <p class="subtitle">Hospitality & Travel Management Solutions</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Guest Experience:</strong> Streamlined booking and check-in processes improve customer satisfaction
+                    </div>
+                    <div class="impact-point">
+                        <strong>Revenue Optimization:</strong> Dynamic pricing and availability management maximize occupancy rates
+                    </div>
+                    <div class="impact-point">
+                        <strong>Multi-Channel Booking:</strong> Integrated platforms capture bookings from various sources
+                    </div>
+                    <div class="impact-point">
+                        <strong>Operational Control:</strong> Centralized management for multi-property operations
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Hotel Reservation System</div>
+                    <div class="solution-description">Complete booking management, room availability tracking, and event booking</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Travel Booking Platform</div>
+                    <div class="solution-description">Online travel booking, flight & train integration, and package management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Multi-Property Management</div>
+                    <div class="solution-description">Hotel chain management and centralized operations control</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Guest Services Platform</div>
+                    <div class="solution-description">CRM for guests, mobile app, guest feedback, and loyalty programs</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Staff Management System</div>
+                    <div class="solution-description">Employee payroll, scheduling, and vendor collaboration platform</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Financial & Payment Suite</div>
+                    <div class="solution-description">Revenue management, payment gateway integration, and expense tracking</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Construction & Real Estate -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">🏗</span> Construction & Real Estate</h2>
+                <p class="subtitle">Project Management & Real Estate Solutions</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Project Efficiency:</strong> Streamlined project management reduces delays and improves delivery times
+                    </div>
+                    <div class="impact-point">
+                        <strong>Cost Control:</strong> Budget tracking and material management optimize project costs
+                    </div>
+                    <div class="impact-point">
+                        <strong>Safety Management:</strong> Incident reporting and safety protocols ensure compliance
+                    </div>
+                    <div class="impact-point">
+                        <strong>Client Relations:</strong> CRM systems improve buyer and tenant relationships
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Project Management Platform</div>
+                    <div class="solution-description">Timeline tracking, task allocation, progress monitoring, and mobile field apps</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Workforce Management System</div>
+                    <div class="solution-description">HR, payroll, on-site attendance, and shift scheduling for workers</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Material & Equipment Management</div>
+                    <div class="solution-description">Inventory tracking, supplier collaboration, and equipment maintenance</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Document & Compliance Suite</div>
+                    <div class="solution-description">Blueprint management, permit tracking, contract management, and safety reporting</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Client & Sales Platform</div>
+                    <div class="solution-description">CRM for buyers & tenants, property listings, and tenant billing system</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Financial Management System</div>
+                    <div class="solution-description">Budget tracking, financial reporting, and rent collection automation</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fashion & Apparel -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">👗</span> Fashion & Apparel</h2>
+                <p class="subtitle">Fashion Retail & Boutique Management</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Seasonal Management:</strong> Collection planning and inventory management for fashion cycles
+                    </div>
+                    <div class="impact-point">
+                        <strong>Omnichannel Sales:</strong> Integrated online and offline sales channels maximize revenue
+                    </div>
+                    <div class="impact-point">
+                        <strong>Customer Experience:</strong> VIP programs and personalized service improve customer loyalty
+                    </div>
+                    <div class="impact-point">
+                        <strong>Style Management:</strong> Lookbook management and style coordination tools
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Fashion Retail POS</div>
+                    <div class="solution-description">Point-of-sale system with fashion-specific features and sales analytics</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Inventory & Collection Management</div>
+                    <div class="solution-description">Stock tracking, seasonal planning, product catalog, and barcode management</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">E-Commerce & Mobile Platform</div>
+                    <div class="solution-description">Online store integration, mobile shopping app, and digital marketing automation</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Customer Management System</div>
+                    <div class="solution-description">VIP customer CRM, loyalty programs, and customer feedback platform</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Multi-Store Operations</div>
+                    <div class="solution-description">Multi-branch management, order fulfillment, return & exchange processing</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Staff & Supplier Management</div>
+                    <div class="solution-description">Employee scheduling, payroll, vendor collaboration, and style management tools</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRM Industry -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">🤝</span> Customer Relationship Management</h2>
+                <p class="subtitle">Comprehensive CRM Solutions for All Industries</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Sales Growth:</strong> Streamlined lead management and sales pipeline increase conversion rates
+                    </div>
+                    <div class="impact-point">
+                        <strong>Customer Retention:</strong> Automated communication and loyalty programs improve retention by 40%
+                    </div>
+                    <div class="impact-point">
+                        <strong>Marketing Efficiency:</strong> Campaign automation and customer segmentation optimize marketing ROI
+                    </div>
+                    <div class="impact-point">
+                        <strong>Service Excellence:</strong> Multi-channel support and self-service portals enhance customer experience
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Lead & Sales Management</div>
+                    <div class="solution-description">Lead capture, tracking, sales pipeline management, and proposal automation</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Customer Data Platform</div>
+                    <div class="solution-description">Customer segmentation, contact database, and communication history tracking</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Marketing Automation Suite</div>
+                    <div class="solution-description">Campaign automation, email & SMS integration, and customer survey tools</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Customer Support Platform</div>
+                    <div class="solution-description">Multi-channel ticketing, self-service portal, and performance monitoring</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Mobile CRM Application</div>
+                    <div class="solution-description">Mobile access, task automation, and loyalty program integration</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Analytics & Billing System</div>
+                    <div class="solution-description">KPI monitoring, subscription billing, contract management, and document storage</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Website & CMS -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2><span class="industry-icon">🌐</span> Website & Content Management</h2>
+                <p class="subtitle">Digital Presence & Content Solutions</p>
+            </div>
+            
+            <div class="impact-section">
+                <h3 class="impact-title">Industry Impact & Value Proposition</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <strong>Digital Presence:</strong> Professional website management enhances brand visibility and credibility
+                    </div>
+                    <div class="impact-point">
+                        <strong>Content Efficiency:</strong> Automated publishing and SEO tools improve online performance
+                    </div>
+                    <div class="impact-point">
+                        <strong>Multi-Language Support:</strong> Global reach through multi-language website management
+                    </div>
+                    <div class="impact-point">
+                        <strong>E-Commerce Integration:</strong> Seamless online selling capabilities with content management
+                    </div>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-title">Content Management System</div>
+                    <div class="solution-description">CMS builder, blog publishing automation, and multi-language support</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">SEO & Analytics Platform</div>
+                    <div class="solution-description">SEO optimization tools, analytics dashboard, and performance monitoring</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">E-Commerce CMS Integration</div>
+                    <div class="solution-description">Online store integration with content management and product catalogs</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">Media & Asset Management</div>
+                    <div class="solution-description">Digital asset library, media management, and API integration platform</div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-title">User & Access Control</div>
+                    <div class="solution-description">User authentication, access control, and secure content management</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Partnership Call-to-Action Slide -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>Ready to Partner with BandWix?</h1>
+                <p class="subtitle">Join Us in Transforming Businesses Across Industries</p>
+            </div>
+            
+            <div class="partnership-cta" style="margin-top: 60px;">
+                <h3 class="cta-title">Why Partner with BandWix?</h3>
+                <div class="impact-points" style="margin-top: 30px;">
+                    <div class="impact-point">
+                        <strong>Comprehensive Solutions:</strong> 15+ industries covered with tailored software solutions for every business need
+                    </div>
+                    <div class="impact-point">
+                        <strong>Proven ROI:</strong> Our clients see 30-50% efficiency improvements and measurable cost reductions
+                    </div>
+                    <div class="impact-point">
+                        <strong>Scalable Partnership:</strong> Flexible engagement models that grow with your agency's success
+                    </div>
+                    <div class="impact-point">
+                        <strong>Expert Support:</strong> Dedicated technical and marketing support for all partnership initiatives
+                    </div>
+                </div>
+                
+                <div style="margin-top: 50px; text-align: center;">
+                    <div style="background: rgba(30, 41, 59, 0.1); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px);">
+                        <h3 style="color: #1e293b; margin-bottom: 15px; font-size: 1.5rem;">Contact Information</h3>
+                        <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
+                            <strong>Website:</strong> www.bandwix.com<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="window.print()">Print PDF</button>
+        <button class="nav-btn" onclick="scrollToTop()">Back to Top</button>
+    </div>
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Smooth scrolling for better presentation flow
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach((slide, index) => {
+                slide.addEventListener('click', function() {
+                    if (index < slides.length - 1) {
+                        slides[index + 1].scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
